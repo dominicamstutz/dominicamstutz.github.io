@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="masthead">
+    {% if page.url == "/" %}
+      {% assign portrait = site.static_files | where: "path", "/images/profile.jpg" | first %}
+      {% if portrait %}
+        <img class="portrait" src="{{ '/images/profile.jpg' | relative_url }}" alt="Portrait of {{ site.title }}">
+      {% endif %}
+    {% endif %}
+    <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <p class="tagline">{{ site.tagline }}</p>
+    <nav aria-label="Main">
+      {% for item in site.nav %}
+        {% if item.url contains "://" or item.url contains "mailto:" %}
+          <a href="{{ item.url }}">{{ item.title }}</a>
+        {% else %}
+          <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+    <div class="rule" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    {% if page.url != "/" and page.title %}<h1>{{ page.title }}</h1>{% endif %}
+    {{ content }}
+  </main>
+
+  <footer>&copy; {{ site.time | date: '%Y' }} {{ site.title }}</footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Site settings: edit the text in quotation marks, keep the names before the colons.
+title: "Dominic Amstutz"
+tagline: "Sociology · The Chinese University of Hong Kong"
+description: "Sociologist studying loneliness, singlehood, and social connection."
+lang: "en-GB"
+url: "https://dominicamstutz.github.io"
+email: "amstutz.dominic@gmail.com"
+
+# Top menu: each item has a title and a link. Delete or reorder items freely.
+nav:
+  - title: "Research"
+    url: "/research/"
+  - title: "Teaching"
+    url: "/teaching/"
+  - title: "CV"
+    url: "/files/cv.pdf"
+  - title: "Contact"
+    url: "mailto:amstutz.dominic@gmail.com"
+
+# Technical settings: no need to change these.
+markdown: kramdown
+plugins:
+  - jekyll-seo-tag
+exclude:
+  - README.md
